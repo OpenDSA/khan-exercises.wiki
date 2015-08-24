@@ -30,7 +30,7 @@ There are 3 simple steps you have to do in order to transform any exercise to wo
 ## Example: Transform BubSortPRO.html to use new framework
 Please pay attention to the direction between comments characters (<-- -->) to realize what was done in order to transform an exercise.
 
-# Before:
+## Before:
 <!--
 Bubble Sort mini-proficiency exercise.
 Written by Gayathri Subramanian and Cliff Shaffer
@@ -166,7 +166,7 @@ var checkAnswer = function (arr_size) {
 </body>
 </html>
 
-# After Transformation
+## After Transformation
 
 <!--
 Bubble Sort mini-proficiency exercise.
