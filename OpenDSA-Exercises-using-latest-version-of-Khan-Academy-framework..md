@@ -31,6 +31,7 @@ There are 3 simple steps you have to do in order to transform any exercise to wo
 Please pay attention to the direction between comments characters (<-- -->) to realize what was done in order to transform an exercise.
 
 ## Before:
+```html
 <!--
 Bubble Sort mini-proficiency exercise.
 Written by Gayathri Subramanian and Cliff Shaffer
@@ -165,9 +166,9 @@ var checkAnswer = function (arr_size) {
 </div>
 </body>
 </html>
-
+```
 ## After Transformation
-
+```html
 <!--
 Bubble Sort mini-proficiency exercise.
 Written by Gayathri Subramanian and Cliff Shaffer
@@ -309,3 +310,4 @@ Written by Gayathri Subramanian and Cliff Shaffer
 </div>
 </body>
 </html>
+```
