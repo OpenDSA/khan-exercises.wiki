@@ -1,6 +1,3 @@
-## Khan Academy Exercises Wiki
-## OpenDSA integration with latest verion of Khan Academy exercises Framework.
-
 ## Background
 
 We currently use the Khan Academy exercise framework to drive most of our exercises. What we actually did was to take a snapshot of their infrastructure about two years ago, and make modifications that split us off from their development process. We now need to do something to move forward. The options are to use a new system, adopt KA's new Perseus tool, or reimplement our KA exercise framework integration. Initial investigation of Perseus does not look promising. So far, we can find no collection of exercises associated with Perseus in the way that the main framework contains a large body of exercises. This might mean that Perseus is just a graphical frontend for developing exercises that are stored in the original format.
@@ -8,35 +5,30 @@ In any case, it looks like our best option will be to clone the existing KA exer
 
 ## Introduction
 
-We decided to have our fork of khan Academy exercises framework so that we can extend it to satisfy OpenDSA requirements. Changes were made with two main points in mind. First, to minimize the impact on OpenDSA exercises as much as possible. Second, to keep the new framework core system unchanged as much as we can so that we can continue pulling new features, bug fixes and enhancements from the original repository.
+We decided to have our fork of khan Academy exercises framework so that we can extend it to satisfy OpenDSA requirements. Changes were made with two main points in mind. First, to minimize the impact on OpenDSA existing exercises as much as possible. Second, to keep the new framework core system unchanged as much as we can so that we can continue pulling new features, bug fixes and enhancements from the original repository.
 
 ## Challenges
 
-The new framework uses requireJS to load javascript modules. During testing we found that loading other libraries like JSAV and CodeMirror using the ordinary way, in a scriipt tag, will not work. We modified the framework to add support to load JSAV, CodeMirror modules using the same mechanisim the framework uses to load other javascripts modules. Whenever exercises needs a module it define it in "data-require" attribute in html tag. "data-require" attribute accept multple space eleimited values.
+The new framework uses requireJS to load JavaScript modules. During testing we found that loading other libraries like JSAV and CodeMirror using the ordinary way, in a script tag, will not work. We modified the framework to add support to load JSAV, CodeMirror modules using the same mechanism the framework uses to load other JavaScript modules. Whenever exercises needs a module it define it in "data-require" attribute in html tag. "data-require" attribute accept multiple space delimited values.
 
 
-Another issue was that the earlier veriosn of Khan Academy has support for summative exercises where exercsie developer can mix other exercises into one summary exercise by refering to indevidual exercsies name. Unfortunatly Khan Academy team decided to remove that support, further more they reviewed all their exercises to inline all the remaining summatives without duplication. 
-https://github.com/hosamshahin/khan-exercises/commit/cb793e47b6bda5d594468a3cb4787758692532ff
+Another issue was that the earlier version of Khan Academy has support for summative exercises where exercise developer can mix other exercises into one summary exercise by referring to individual exercises name. Unfortunately Khan Academy team decided to [remove that support](https://github.com/hosamshahin/khan-exercises/commit/cb793e47b6bda5d594468a3cb4787758692532ff), further more they reviewed all their exercises to inline all the remaining summatives without duplication. 
 
-We reviewed OpenDSA Exercises folder and found many exercises relaying on this feature for example (Sorting Chapter Summary Exercise).
-https://github.com/OpenDSA/OpenDSA/blob/master/Exercises/Sorting/ChapterSumm.html. 
 
-So we decided to reimplement this vaital feature again, the idea was to load all the exercises (html file names refered to in the summary exrcsie) and construct a multi-part exercise out of it 
-https://github.com/Khan/khan-exercises/wiki/Writing-exercises:-Multiple-Problem-Structure
+We reviewed OpenDSA Exercises folder and found many exercises relaying on this feature for example [Sorting Chapter Summary Exercise](https://github.com/OpenDSA/OpenDSA/blob/master/Exercises/Sorting/ChapterSumm.html). So we decided to reimplement this vaital feature again, the idea was to load all the exercises (html file names referred to in the summary exercise html file) and construct a [multi-part](https://github.com/Khan/khan-exercises/wiki/Writing-exercises:-Multiple-Problem-Structure) exercise out of it, and hand it to the framework to continue working as normal. Each exercise in the produced muti-part version will reserve its weight as defined in the original summary exercise.
 
-and hand it to the framework to continue working as normal. Each exercsie in the produced muti-part version will reserve its weight as defined in the original summary exercise.
-
-## How to transform OpenDSA exercises to new framework?
+## How to transform existing OpenDSA exercises to new framework?
 
 There are 3 simple steps you have to do in order to transform any exercise to work using the new frame work:
-- If the exercise require JSAV or CodeMirror you have to add jsav and/or codemirror strings in data-require attribute as described eariler.
-- Remove all script tags under head element and add the add the following instead
+
+- If the exercise require JSAV or CodeMirror you have to add "jsav" and/or "codemirror" strings in data-require attribute as described earlier.
+- Remove all script tags under <head> element and add the add the following instead
     <script src="//cdnjs.cloudflare.com/ajax/libs/require.js/2.1.14/require.min.js"></script>
     <script src="../../khan-exercises/local-only/main.js" ></script>
-- All javascript variable or funciton written in a script tag under body element should be moved under "vars" element in new "config" valriable which is simply anynymous function. The moved variables and/or functions should be defined in a global scope.
+- All JavaScript variable or function written in a <script> tag under <body> element should be moved under "vars" element in new "config" variable which is simply anonymous function. The moved variables/functions should be defined in a global scope.
 
-## Example: Transform ListADTPROGQ1.html to use new framework
-Please pay attention to the direction between comments characters (<-- -->) to reailize what was done in order to transform an exercise.
+## Example: Transform BubSortPRO.html to use new framework
+Please pay attention to the direction between comments characters (<-- -->) to realize what was done in order to transform an exercise.
 
 # Before:
 <!--
@@ -317,45 +309,3 @@ Written by Gayathri Subramanian and Cliff Shaffer
 </div>
 </body>
 </html>
-
-
-
-
-
-
-
-
-Welcome to the wiki for the exercise framework powering [khanacademy.org's exercises](http://www.khanacademy.org/exercisedashboard).
-
-## Note
-
-Khan-exercises is no longer used for development of new exercises at Khan Academy. We're always looking to improve the exercises that are currently built with khan-exercises, but at this time we don't intend to add new exercises to it. Instead, new exercises are stored in a data-store and built with [Perseus](https://github.com/Khan/perseus).
-
-## How to help
-
-With your help, we can make our set of math exercises even better! If you're passionate about helping, here's some things for you to work on:
-
-### Fix bugs
-
-We don't currently have an updated list of bugs in our exercises, but if you find any, feel free to fix them and submit pull requests!
-
-### [Coding and style guide](https://github.com/Khan/khan-exercises/wiki/Coding-and-Style-guide)
-
-Our coding standards guide. Look here to find our coding style guide, as well as some good practices to make sure that exercise code is top notch.
-
-## Documentation and Resources
-
-If you need help with a specific part of our exercise framework, look on our [general "writing exercises" page](https://github.com/Khan/khan-exercises/wiki/Writing-Exercises:-Home) or go to a specific resource page:
-
-- [Exercise layout](https://github.com/Khan/khan-exercises/wiki/Writing-Exercises:-Introduction)
-- [Exercise modules](https://github.com/Khan/khan-exercises/wiki/Writing-Exercises:-Modules)
-- [Exercise variables](https://github.com/Khan/khan-exercises/wiki/Writing-Exercises-:Variables)
-- [Exercise problem structure](https://github.com/Khan/khan-exercises/wiki/Writing-Exercises:-Problem-Structure)
-- [Answer types](https://github.com/Khan/khan-exercises/wiki/Writing-Exercises:-Answer-Types)
-- [Hints](https://github.com/Khan/khan-exercises/wiki/Writing-Exercises-:Hints)
-- [Interactive exercises](https://github.com/Khan/khan-exercises/wiki/Writing-interactive-exercises)
-- [Multiple problem structure](https://github.com/Khan/khan-exercises/wiki/Writing-exercises:-Multiple-Problem-Structure)
-- [Graphing API](https://github.com/Khan/khan-exercises/wiki/Graphing-API)
-- [Formatting](https://github.com/Khan/khan-exercises/wiki/Writing-Exercises:-Formatting)
-- [Geometry API](https://github.com/Khan/khan-exercises/wiki/Geometry)
-- [Semi-undocumented secrets](https://github.com/Khan/khan-exercises/wiki/Cool-Exercise-Secrets)
