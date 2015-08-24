@@ -22,10 +22,10 @@ We reviewed OpenDSA Exercises folder and found many exercises relaying on this f
 There are 3 simple steps you have to do in order to transform any exercise to work using the new frame work:
 
 - If the exercise require JSAV or CodeMirror you have to add "jsav" and/or "codemirror" strings in data-require attribute as described earlier.
-- Remove all script tags under <head> element and add the add the following instead
+- Remove all script tags under head element and add the add the following instead
     <script src="//cdnjs.cloudflare.com/ajax/libs/require.js/2.1.14/require.min.js"></script>
     <script src="../../khan-exercises/local-only/main.js" ></script>
-- All JavaScript variable or function written in a <script> tag under <body> element should be moved under "vars" element in new "config" variable which is simply anonymous function. The moved variables/functions should be defined in a global scope.
+- All JavaScript variable or function written in a script tag under <body> element should be moved under "vars" element in new "config" variable which is simply anonymous function. The moved variables/functions should be defined in a global scope.
 
 ## Example: Transform BubSortPRO.html to use new framework
 
