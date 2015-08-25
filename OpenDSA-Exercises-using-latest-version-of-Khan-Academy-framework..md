@@ -176,7 +176,8 @@ Written by Gayathri Subramanian and Cliff Shaffer
 -->
 
 <!DOCTYPE html>
-<html data-require="jsav math"> <!-- jsav string added to load JSAV module before the exercise is loaded -->
+<!-- jsav string added to load JSAV module before the exercise is loaded -->
+<html data-require="jsav math"> 
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
   <title>Bubble Sort Proficiency Exercise</title>
@@ -189,9 +190,11 @@ Written by Gayathri Subramanian and Cliff Shaffer
 
 <div class="exercise">
   <div class="vars">
-    <var id="config"> <!-- Add new config var and move all javascript code inside it -->
+    <!-- Add new config var and move all javascript code inside it -->
+    <var id="config"> 
       (function(){ <!-- cerate anonymous function -->
-          window.jsav;           // The JSAV object  <!-- All variables and funcitons should be defined in global scope -->
+          <!-- All variables and funcitons should be defined in global scope -->
+          window.jsav;           // The JSAV object  
           window.answerArr = []; // The (internal) array that stores the correct answer
           window.cloneArr = [];  // A copy of the (internal) array at the start of the exercise for reset
           window.jsavArr;        // The array that the user manipulates (JSAV object)
@@ -280,7 +283,9 @@ Written by Gayathri Subramanian and Cliff Shaffer
   </div>
 
   <div class="problems">
-    <div id="BubsortPRO"> <!-- this div should contain id attribue and for conssitancy the value should be the same as the filename -->
+  <!-- This div should contain id attribue, for conssitancy the value 
+  should be the same as the filename -->
+    <div id="BubsortPRO"> 
       <div class="question">
         <p>Your task in this exercise is to show the
            behavior for one iteration of the outer for loop of Bubble Sort.
