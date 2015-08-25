@@ -7,25 +7,25 @@ We decided to have our fork of khan Academy exercises framework so that we can e
 
 ## Challenges
 
-The new framework uses requireJS to load JavaScript modules. During testing we found that loading other libraries like JSAV and CodeMirror using the ordinary way, in a script tag, will not work. We modified the framework to add support to load JSAV, CodeMirror modules using the same mechanism the framework uses to load other JavaScript modules. Whenever exercises needs a module it define it in "data-require" attribute in html tag. "data-require" attribute accept multiple space delimited values.
+The new framework uses [requireJS](http://requirejs.org/) to load JavaScript modules. During testing we found that loading other libraries like JSAV and CodeMirror using the ordinary way, in a script tag, will not work. We modified the framework to add support to load JSAV, CodeMirror modules using the same mechanism the framework uses to load other JavaScript modules. So whenever exercises needs a module it define it in `data-require` attribute in html tag. `data-require` attribute accept multiple space delimited values.
 
 
-Another issue was that the earlier version of Khan Academy has support for summative exercises where exercise developer can mix other exercises into one summary exercise by referring to individual exercises name. Unfortunately Khan Academy team decided to [remove that support](https://github.com/hosamshahin/khan-exercises/commit/cb793e47b6bda5d594468a3cb4787758692532ff), further more they reviewed all their exercises to inline all the remaining summatives without duplication. 
+Another issue was that the earlier version of Khan Academy has support for summative exercises where exercise developer can mix other exercises into one summary exercise by referring to individual exercises names. Unfortunately Khan Academy team decided to [remove that support](https://github.com/hosamshahin/khan-exercises/commit/cb793e47b6bda5d594468a3cb4787758692532ff), further more they reviewed all their exercises to inline all the remaining summatives without duplication. 
 
 
-We reviewed OpenDSA Exercises folder and found many exercises relaying on this feature for example [Sorting Chapter Summary Exercise](https://github.com/OpenDSA/OpenDSA/blob/master/Exercises/Sorting/ChapterSumm.html). So we decided to reimplement this vaital feature again, the idea was to load all the exercises (html file names referred to in the summary exercise html file) and construct a [multi-part](https://github.com/Khan/khan-exercises/wiki/Writing-exercises:-Multiple-Problem-Structure) exercise out of it, and hand it to the framework to continue working as normal. Each exercise in the produced muti-part version will reserve its weight as defined in the original summary exercise.
+We reviewed OpenDSA Exercises folder and found many exercises relaying on this feature for example [Sorting Chapter Summary Exercise](https://github.com/OpenDSA/OpenDSA/blob/master/Exercises/Sorting/ChapterSumm.html). So we decided to reimplement this vital feature again, the idea was to load all the exercises (html files referred to in the summary exercise) and construct a [multi-part](https://github.com/Khan/khan-exercises/wiki/Writing-exercises:-Multiple-Problem-Structure) exercise out of it, and hand it to the framework to continue working as normal. Each exercise in the produced muti-part version will preserve its weight as defined in the original summary exercise.
 
 ## How to transform existing OpenDSA exercises to new framework?
 
-There are 3 simple steps you have to do in order to transform any exercise to work using the new frame work:
+There are 3 simple steps you have to do in order to transform any exercise to work using the new framework:
 
-- If the exercise require JSAV or CodeMirror you have to add "jsav" and/or "codemirror" strings in data-require attribute as described earlier.
+- If the exercise require JSAV or CodeMirror you have to add "jsav" or "codemirror" strings in data-require attribute as described earlier.
 - Remove all script tags under head element and add the add the following instead
 ```html
 <script src="//cdnjs.cloudflare.com/ajax/libs/require.js/2.1.14/require.min.js"></script>
 <script src="../../khan-exercises/local-only/main.js" ></script>
 ```
-- All JavaScript variable or function written in a script tag under body element should be moved under "vars" element in new "config" variable which is simply anonymous function. The moved variables/functions should be defined in a global scope.
+- All JavaScript variable or function written in a script tag under body element should be moved under "vars" element in new "config" variable which is an anonymous function. The moved variables/functions should be defined in a global scope.
 
 ## Example: Transform BubSortPRO.html to use new framework
 
