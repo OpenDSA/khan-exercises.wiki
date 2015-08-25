@@ -168,7 +168,7 @@ var checkAnswer = function (arr_size) {
 </body>
 </html>
 ```
-### After Transformation
+### After Transformation:
 ```html
 <!--
 Bubble Sort mini-proficiency exercise.
