@@ -15,19 +15,19 @@ Another issue was that the earlier version of Khan Academy has support for summa
 
 We reviewed OpenDSA Exercises folder and found many exercises relaying on this feature for example [Sorting Chapter Summary Exercise](https://github.com/OpenDSA/OpenDSA/blob/master/Exercises/Sorting/ChapterSumm.html). So we decided to reimplement this vital feature again, the idea was to load all the exercises (html files referred to in the summary exercise) and construct a [multi-part](https://github.com/Khan/khan-exercises/wiki/Writing-exercises:-Multiple-Problem-Structure) exercise out of it, and hand it to the framework to continue working as normal. Each exercise in the produced muti-part version will preserve its weight as defined in the original summary exercise.
 
-## How to transform existing OpenDSA exercises to new framework?
+## How to transform existing OpenDSA exercise?
 
 There are 3 simple steps you have to do in order to transform any exercise to work using the new framework:
 
-- If the exercise require JSAV or CodeMirror you have to add "jsav" or "codemirror" strings in data-require attribute as described earlier.
-- Remove all script tags under head element and add the add the following instead
+- If the exercise require JSAV or CodeMirror, you have to add "jsav" or "codemirror" strings in data-require attribute as described earlier.
+- Remove all script tags under head element and add the following instead:
 ```html
 <script src="//cdnjs.cloudflare.com/ajax/libs/require.js/2.1.14/require.min.js"></script>
 <script src="../../khan-exercises/local-only/main.js" ></script>
 ```
 - All JavaScript variable or function written in a script tag under body element should be moved under "vars" element in new "config" variable which is an anonymous function. The moved variables/functions should be defined in a global scope.
 
-## Example: Transform BubSortPRO.html to use new framework
+## Example: Transform [BubSortPRO.html](https://github.com/OpenDSA/OpenDSA/blob/master/Exercises/Sorting/BubsortPRO.html) to use new framework
 
 Please pay attention to the direction between comments (<-- -->) to realize what was done in order to transform an exercise.
 
