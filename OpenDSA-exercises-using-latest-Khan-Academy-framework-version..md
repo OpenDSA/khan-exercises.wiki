@@ -283,7 +283,7 @@ Written by Gayathri Subramanian and Cliff Shaffer
   </div>
 
   <div class="problems">
-  <!-- This div should contain id attribue, for conssitancy the value 
+  <!-- This div should contain id attribute, for consistency the value 
   should be the same as the filename -->
     <div id="BubsortPRO"> 
       <div class="question">
